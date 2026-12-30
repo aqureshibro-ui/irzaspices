@@ -1,0 +1,53 @@
+/* The hero clone: floating spice seeds and the torn foot of the section. */
+
+.riot-seed {
+  position: absolute;
+  border-radius: 46% 54% 42% 58% / 58% 42% 58% 42%;
+  box-shadow:
+    inset -2px -3px 0 rgb(0 0 0 / 0.16),
+    0 8px 14px -6px rgb(20 32 26 / 0.32);
+  animation: riot-float var(--dur, 9s) ease-in-out var(--delay, 0s) infinite
+    alternate;
+  will-change: transform;
+}
+
+@keyframes riot-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  to {
+    transform: translate3d(10px, -16px, 0) rotate(calc(var(--r, 0deg) + 22deg));
+  }
+}
+
+.riot-swap {
+  animation: riot-swap 0.34s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+
+/* Bags are transparent cutouts, so the shadow follows the silhouette. */
+.hero-pack {
+  filter: drop-shadow(0 14px 16px rgb(20 32 26 / 0.14));
+  transition: filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-pack--focus {
+  filter: drop-shadow(0 26px 28px rgb(20 32 26 / 0.2));
+}
+
+.hero-pack:hover {
+  filter: drop-shadow(0 24px 26px rgb(20 32 26 / 0.22));
+}
+
+@keyframes riot-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .riot-seed,
+  .riot-swap {
+    animation: none;
+  }
+}

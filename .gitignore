@@ -1,0 +1,65 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local database (Turso is used in production)
+/data/
+
+# dev tooling, audit artifacts, and scratch files
+/.agents/
+/.audit/
+/.screenshots/
+/claude-seo/
+/perf/
+/seo-reports/
+/assets/
+*.log
+*.zip
+*.ssr.html
+IRZA Premium Spice Collection.png
+C?UsersLENOVOAppDataLocalTempopencodesh_fix-shop.log
+admin-panel-desgin.txt
+usability-fixes.txt
+SESSION.md
+BLUEPRINT.md
+AGENTS.md
+skills-lock.json

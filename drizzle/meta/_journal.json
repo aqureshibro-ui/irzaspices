@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794524580158,
+      "tag": "0000_motionless_pandemic",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795037929497,
+      "tag": "0001_dapper_orphan",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795079164417,
+      "tag": "0002_previous_tony_stark",
+      "breakpoints": true
+    }
+  ]
+}

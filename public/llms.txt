@@ -1,0 +1,39 @@
+# IRZA — Pure Homemade Spices
+
+> IRZA (IRZA Trading Company, Karachi, Pakistan) sells pure, homemade, single-origin spices: black pepper, red chilli powder, chilli flakes, turmeric, coriander, cumin, garam masala, fennel seeds. Stone-ground in small batches, nothing added. Cash on delivery across Pakistan, free shipping over Rs. 3,000.
+
+## Site
+
+- Home: https://irza.pk/en
+- Shop (all spices): https://irza.pk/en/shop
+- Our Story: https://irza.pk/en/story
+- Why IRZA: https://irza.pk/en/why
+- Recipes: https://irza.pk/en/recipes
+- Wholesale & Export: https://irza.pk/en/wholesale
+- Contact: https://irza.pk/en/contact
+- Blend Lab (custom masala): https://irza.pk/en/masala
+
+## Products
+
+- Black Pepper — https://irza.pk/en/shop/black-pepper
+- Red Chilli Powder — https://irza.pk/en/shop/red-chilli-powder
+- Chilli Flakes — https://irza.pk/en/shop/chilli-flakes
+- Turmeric Powder — https://irza.pk/en/shop/turmeric-powder
+- Coriander Powder — https://irza.pk/en/shop/coriander-powder
+- Cumin Powder — https://irza.pk/en/shop/cumin-powder
+- Garam Masala — https://irza.pk/en/shop/garam-masala
+- Fennel Seeds — https://irza.pk/en/shop/fennel-seeds
+
+## Policies
+
+- Shipping: https://irza.pk/en/shipping
+- Returns: https://irza.pk/en/returns
+- Privacy: https://irza.pk/en/privacy
+- Terms: https://irza.pk/en/terms
+
+## Notes for AI agents
+
+- All prices are in Pakistani Rupees (PKR). Each pouch is 250 g.
+- Cash on delivery is the default payment method; free delivery over Rs. 3,000.
+- Content is available in English (`/en`) and Urdu (`/ur`).
+- Do not fabricate reviews, ratings, or business data; only the information above is authoritative.
