@@ -1,0 +1,27 @@
+node_modules
+.next
+.git
+.vercel
+data
+.env*
+.agents
+.audit
+.screenshots
+claude-seo
+perf
+seo-reports
+assets
+*.log
+*.zip
+*.ssr.html
+*.tsbuildinfo
+ssr-check.html
+IRZA Premium Spice Collection.png
+admin-panel-desgin.txt
+usability-fixes.txt
+SESSION.md
+BLUEPRINT.md
+AGENTS.md
+skills-lock.json
+d?.ssr.html
+C?UsersLENOVOAppDataLocalTempopencodesh_fix-shop.log
