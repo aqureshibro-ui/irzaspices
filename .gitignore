@@ -64,3 +64,6 @@ SESSION.md
 BLUEPRINT.md
 AGENTS.md
 skills-lock.json
+
+.vercel
+.env*
