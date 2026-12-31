@@ -229,7 +229,7 @@ export function SpiceJourney({
               )}
               <div className="text-right">
                 <p className="text-xs font-bold text-[#3F3F3F] dark:text-[#fbf6ea]">{brandName}</p>
-                <p className="text-[10px] text-[#3F3F3F]/60 dark:text-[#fbf6ea]/60">{url}</p>
+                <p className="text-[10px] text-[#3F3F3F]/80 dark:text-[#fbf6ea]/60">{url}</p>
               </div>
             </div>
           </div>
@@ -239,7 +239,7 @@ export function SpiceJourney({
       {/* Mobile: vertical road */}
       <div className="bg-[#FAF3EB] py-16 dark:bg-[#1a2420] lg:hidden">
         <div className="mx-auto max-w-md px-6">
-          <p className="text-center font-riot-script text-[1.2rem] text-[#f79100]">From soil to spoon</p>
+          <p className="text-center font-riot-script text-[1.2rem] text-[#a84c06]">From soil to spoon</p>
           <h2 className="mt-1 text-center font-riot-display text-2xl uppercase text-[#3F3F3F] dark:text-[#fbf6ea]">
             The Spice Journey: From Farm to Flavor
           </h2>
@@ -292,7 +292,7 @@ export function SpiceJourney({
             )}
             <div className="text-right">
               <p className="text-xs font-bold text-[#3F3F3F] dark:text-[#fbf6ea]">{brandName}</p>
-              <p className="text-[10px] text-[#3F3F3F]/60 dark:text-[#fbf6ea]/60">{url}</p>
+              <p className="text-[10px] text-[#3F3F3F]/80 dark:text-[#fbf6ea]/60">{url}</p>
             </div>
           </div>
         </div>

@@ -33,7 +33,6 @@ export async function BestSellers({
             addToCartLabel={dict.product.addToCart}
             addedLabel={dict.product.added}
             soldOutLabel={dict.product.soldOut}
-            priority={i < 4}
             index={i}
           />
         ))}
