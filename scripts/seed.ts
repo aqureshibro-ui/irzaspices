@@ -347,7 +347,7 @@ async function main() {
 
   // Admin
   const email = process.env.ADMIN_EMAIL ?? "admin@irza.pk";
-  const password = process.env.ADMIN_PASSWORD ?? "REDACTED_LEGACY_PASSWORD";
+  const password = process.env.ADMIN_PASSWORD ?? "change-me-in-development";
   const existing = await db.select().from(admins).where(eq(admins.email, email));
   if (existing.length === 0) {
     await db.insert(admins).values({

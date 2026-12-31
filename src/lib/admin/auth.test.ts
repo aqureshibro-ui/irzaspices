@@ -3,12 +3,12 @@ import { hashPassword, verifyPassword } from "./auth";
 
 describe("password hashing", () => {
   it("round-trips a correct password", async () => {
-    const hash = await hashPassword("REDACTED_LEGACY_PASSWORD");
-    expect(await verifyPassword("REDACTED_LEGACY_PASSWORD", hash)).toBe(true);
+    const hash = await hashPassword("test-admin-password");
+    expect(await verifyPassword("test-admin-password", hash)).toBe(true);
   });
 
   it("rejects a wrong password", async () => {
-    const hash = await hashPassword("REDACTED_LEGACY_PASSWORD");
+    const hash = await hashPassword("test-admin-password");
     expect(await verifyPassword("wrong-password", hash)).toBe(false);
   });
 
