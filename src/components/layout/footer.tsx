@@ -98,14 +98,16 @@ export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                   {CONTACT_EMAIL}
                 </a>
               </li>
-              <li dir="ltr">
-                <a
-                  href={CONTACT_PHONE_HREF}
-                  className="link-sweep transition-colors hover:text-footer-fg"
-                >
-                  {CONTACT_PHONE}
-                </a>
-              </li>
+              {CONTACT_PHONE_HREF ? (
+                <li dir="ltr">
+                  <a
+                    href={CONTACT_PHONE_HREF}
+                    className="link-sweep transition-colors hover:text-footer-fg"
+                  >
+                    {CONTACT_PHONE}
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>

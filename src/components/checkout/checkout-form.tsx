@@ -274,17 +274,19 @@ export function CheckoutForm({
           )}
         </div>
         <div className="mt-6 grid gap-3">
-          <a
-            href={result.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5" aria-hidden>
-              <path d="M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm5.42-13.3a11.82 11.82 0 0 0-7.42-3.5c-6.54 0-11.88 5.33-11.88 11.89 0 2.1.55 4.14 1.6 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.54 0 11.88-5.34 11.88-11.9 0-3.17-1.24-6.16-3.49-8.41Z" />
-            </svg>
-            Send details on WhatsApp
-          </a>
+          {result.whatsappUrl ? (
+            <a
+              href={result.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5" aria-hidden>
+                <path d="M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88Zm5.42-13.3a11.82 11.82 0 0 0-7.42-3.5c-6.54 0-11.88 5.33-11.88 11.89 0 2.1.55 4.14 1.6 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.54 0 11.88-5.34 11.88-11.9 0-3.17-1.24-6.16-3.49-8.41Z" />
+              </svg>
+              Send details on WhatsApp
+            </a>
+          ) : null}
           <Link
             href={`/${locale}`}
             className="flex h-12 items-center justify-center rounded-full border border-border text-sm font-semibold transition-colors hover:border-brand hover:text-brand"

@@ -62,7 +62,8 @@ function ReviewCard({ review, locale }: { review: Review; locale: Locale }) {
         {review.avatar && (
           <Image
             src={review.avatar}
-            alt={review.name}
+            alt=""
+            aria-hidden="true"
             width={44}
             height={44}
             className="review-avatar"
@@ -158,15 +159,17 @@ export function ProductReviews({
 
           <div className="mt-7 rounded-[4px] border border-border bg-surface-2/70 p-4">
             <p className="text-xs leading-relaxed text-fg-muted">{pick(COPY.ask, locale)}</p>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor-label={pick(COPY.askLink, locale)}
-              className="mt-3 inline-flex items-center gap-1.5 font-riot-mono text-[10.5px] tracking-[0.1em] text-brand uppercase underline decoration-gold decoration-2 underline-offset-4 hover:text-gold"
-            >
-              {pick(COPY.askLink, locale)} ↗
-            </a>
+            {whatsappHref ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor-label={pick(COPY.askLink, locale)}
+                className="mt-3 inline-flex items-center gap-1.5 font-riot-mono text-[10.5px] tracking-[0.1em] text-brand uppercase underline decoration-gold decoration-2 underline-offset-4 hover:text-gold"
+              >
+                {pick(COPY.askLink, locale)} ↗
+              </a>
+            ) : null}
           </div>
         </div>
 

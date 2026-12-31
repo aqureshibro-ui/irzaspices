@@ -38,6 +38,7 @@ const bebas = localFont({
   weight: "400",
   variable: "--font-bebas",
   display: "swap",
+  preload: false,
   fallback: ["Arial Narrow", "Haettenschweiler", "sans-serif"],
 });
 
@@ -46,6 +47,7 @@ const marker = localFont({
   weight: "400",
   variable: "--font-marker",
   display: "swap",
+  preload: false,
   fallback: ["Segoe Print", "cursive"],
 });
 
@@ -56,6 +58,7 @@ const dmMono = localFont({
   ],
   variable: "--font-dm-mono",
   display: "swap",
+  preload: false,
   fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
@@ -70,7 +73,7 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
-  const siteUrl = process.env.SITE_URL ?? "https://irza.pk";
+  const siteUrl = process.env.SITE_URL ?? "https://irzaspices.vercel.app";
   return {
     metadataBase: new URL(siteUrl),
     title: `${dict.brand.name} — ${dict.brand.tagline}`,

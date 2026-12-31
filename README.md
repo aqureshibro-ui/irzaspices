@@ -27,7 +27,7 @@ npm run db:seed               # categories, 8 products, admin user
 npm run dev                   # http://localhost:3000 → redirects to /en
 ```
 
-**Admin:** `http://localhost:3000/admin` — `admin@irza.pk` / `REDACTED` (change `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env` **before** re-running the seed in production).
+**Admin:** `http://localhost:3000/admin` — the admin account is created by `db:seed` from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`. Set strong, unique values before running the seed; never commit real credentials.
 
 ## Scripts
 
@@ -50,8 +50,8 @@ npm run dev                   # http://localhost:3000 → redirects to /en
 | `DATABASE_URL` | `file:./data/irza.db` |
 | `SESSION_SECRET` | Used for admin session cookie integrity — set a long random value in production |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Credentials written by `db:seed` |
-| `WHATSAPP_NUMBER` | Order handoff number, digits only (e.g. `9230001234567`) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Same number for client-side FAB/links |
+| `WHATSAPP_NUMBER` | Optional order handoff number, digits only with country code (e.g. `923001234567`); leave empty to hide all WhatsApp links |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Same number for client-side links; leave empty to hide WhatsApp UI |
 | `FREE_SHIPPING_THRESHOLD` | PKR amount for free shipping (default `3000`) |
 | `SHIPPING_FEE` | Flat fee in PKR (default `250`) |
 

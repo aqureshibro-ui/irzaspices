@@ -39,6 +39,11 @@ export default async function ContactPage() {
     WHATSAPP_NUMBER,
     t("Assalam-o-Alaikum IRZA!", "السلام علیکم ایآر زے!")
   );
+  // Hide channels that have no real destination configured.
+  const channels = CHANNELS.map((c) => ({
+    ...c,
+    href: c.en.href === "wa" ? wa : c.en.href,
+  })).filter((c) => Boolean(c.href));
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-24">
@@ -62,8 +67,8 @@ export default async function ContactPage() {
       <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
         {/* Channels */}
         <Reveal className="space-y-5">
-          {CHANNELS.map((c) => {
-            const href = c.en.href === "wa" ? wa : c.en.href;
+          {channels.map((c) => {
+            const href = c.href;
             return (
               <a
                 key={c.en.label}

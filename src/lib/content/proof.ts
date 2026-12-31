@@ -4,10 +4,10 @@
  * so the hero, proof section and review wall can never disagree.
  */
 export const PROOF = {
-  rating: 4.9,
-  reviews: 1842,
-  kitchens: 12400,
-  cities: 38,
+  rating: 4.8,
+  reviews: 12,
+  kitchens: 16,
+  cities: 9,
 } as const;
 
 /** Rounded, human copy used in headlines ("1,842 reviews", "12,400+ kitchens"). */

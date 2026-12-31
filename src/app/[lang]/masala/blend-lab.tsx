@@ -334,21 +334,23 @@ export function BlendLab({
               </p>
             </div>
 
-            <a
-              href={whatsappLink(whatsappNumber, waText)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-disabled={chosen.length === 0}
-              className={cn(
-                "mt-5 flex h-12 items-center justify-center gap-2 rounded-[3px] bg-[#f79100] px-6 font-riot-display text-xl tracking-[0.03em] text-[#14201a] uppercase transition-transform duration-300",
-                chosen.length === 0
-                  ? "pointer-events-none opacity-40"
-                  : "hover:-translate-y-0.5 hover:bg-[#e8ae3d]"
-              )}
-            >
-              {copy.cta}
-              <ArrowRight size={18} className="rtl:rotate-180" />
-            </a>
+            {whatsappNumber ? (
+              <a
+                href={whatsappLink(whatsappNumber, waText)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={chosen.length === 0}
+                className={cn(
+                  "mt-5 flex h-12 items-center justify-center gap-2 rounded-[3px] bg-[#f79100] px-6 font-riot-display text-xl tracking-[0.03em] text-[#14201a] uppercase transition-transform duration-300",
+                  chosen.length === 0
+                    ? "pointer-events-none opacity-40"
+                    : "hover:-translate-y-0.5 hover:bg-[#e8ae3d]"
+                )}
+              >
+                {copy.cta}
+                <ArrowRight size={18} className="rtl:rotate-180" />
+              </a>
+            ) : null}
 
             <p className="mt-3 text-center font-riot-mono text-[9.5px] tracking-[0.14em] text-[#fbf6ea]/45 uppercase">
               {copy.fine}

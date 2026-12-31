@@ -23,14 +23,17 @@ export async function generateMetadata({
   if (!product) return {};
   const locale = lang as "en" | "ur";
   const name = product.name?.[locale] ?? product.name?.en ?? slug;
+  const localizedDesc = product.tagline?.[locale] ?? product.tagline?.en ?? "";
   const desc =
-    product.seoDescription ??
-    product.tagline?.[locale] ??
-    product.tagline?.en ??
-    "";
-  const title = product.seoTitle
-    ? `${product.seoTitle} | Pure Homemade`
-    : `${name} — IRZA Spices | Pure Homemade`;
+    locale === "ur"
+      ? localizedDesc
+      : product.seoDescription ?? localizedDesc;
+  const title =
+    locale === "ur"
+      ? `${name} — IRZA مصالحے | خالص گھریلو مصالحہ`
+      : product.seoTitle
+        ? `${product.seoTitle} | Pure Homemade`
+        : `${name} — IRZA Spices | Pure Homemade`;
   const image = product.images?.[0];
   return buildMetadata({
     title,

@@ -6,8 +6,12 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return buildMetadata({
-    title: "Returns & Refunds — IRZA Spices",
-    description: "7-day freshness guarantee, returns and refund rules for IRZA spices.",
+    title:
+      locale === "ur" ? "واپسی اور رقم کی واپسی — IRZA مصالحے" : "Returns & Refunds — IRZA Spices",
+    description:
+      locale === "ur"
+        ? "IRZA مصالحے کی 7 دن کی تازگی ضمانت، واپسی اور رقم واپس کرنے کے قواعد۔"
+        : "7-day freshness guarantee, returns and refund rules for IRZA spices.",
     path: `/${locale}/returns`,
     locale,
   });
@@ -51,7 +55,7 @@ export default function ReturnsPage() {
         {
           heading: "How to start a return",
           body: [
-            "WhatsApp us at +92 300 1234567 with your order code (IRZA-XXXX) and a photo if relevant. One of us — not a bot — will reply and sort it out.",
+            "Reach us through the Contact page with your order code (IRZA-XXXX) and a photo if relevant. One of us — not a bot — will reply and sort it out.",
           ],
         },
       ]}

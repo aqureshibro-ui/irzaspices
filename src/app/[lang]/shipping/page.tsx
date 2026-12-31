@@ -6,9 +6,12 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return buildMetadata({
-    title: "Shipping Policy — IRZA Spices",
+    title:
+      locale === "ur" ? "ڈلیوری پالیسی — IRZA مصالحے" : "Shipping Policy — IRZA Spices",
     description:
-      "Delivery times, rates and free-shipping threshold for IRZA spice orders across Pakistan.",
+      locale === "ur"
+        ? "پاکستان بھر میں IRZA آرڈرز کی ڈلیوری کا وقت، کرایہ اور مفت ڈلیوری کی حد۔"
+        : "Delivery times, rates and free-shipping threshold for IRZA spice orders across Pakistan.",
     path: `/${locale}/shipping`,
     locale,
   });

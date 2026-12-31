@@ -104,7 +104,7 @@ export default async function HomePage() {
       <FeatureBands locale={locale} />
       <ChapterStory locale={locale} />
       
-      <SpiceJourney brandName={dict.brand.name} url="irza.pk" logoSrc="/products/irza-collection.png" />
+      <SpiceJourney brandName={dict.brand.name} url="irzaspices.vercel.app" logoSrc="/products/irza-collection.png" />
       {/* Product shelf sits between the process story and the box offers. */}
       <BestSellers dict={dict} locale={locale} />
       <Bundles locale={locale} />

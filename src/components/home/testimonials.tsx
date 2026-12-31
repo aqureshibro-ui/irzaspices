@@ -84,7 +84,11 @@ export function Testimonials({ locale }: { locale: Locale }) {
               <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
                 <Image
                   src={photoFor(review)}
-                  alt={review.product}
+                  alt={
+                    review.product === "store"
+                      ? "IRZA spice pouches"
+                      : `${review.product.replace(/-/g, " ")} — IRZA customer review`
+                  }
                   width={800}
                   height={500}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

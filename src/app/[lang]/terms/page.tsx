@@ -6,8 +6,12 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return buildMetadata({
-    title: "Terms of Service — IRZA Spices",
-    description: "Terms governing purchases from IRZA (IRZA Trading Company, Karachi).",
+    title:
+      locale === "ur" ? "خدمات کی شرائط — IRZA مصالحے" : "Terms of Service — IRZA Spices",
+    description:
+      locale === "ur"
+        ? "IRZA ٹریڈنگ کمپنی، کراچی سے خریداری کے لیے لاگو شرائط۔"
+        : "Terms governing purchases from IRZA (IRZA Trading Company, Karachi).",
     path: `/${locale}/terms`,
     locale,
   });

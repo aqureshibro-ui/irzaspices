@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export function siteUrl(): string {
-  return (process.env.SITE_URL ?? "https://irza.pk").replace(/\/$/, "");
+  return (process.env.SITE_URL ?? "https://irzaspices.vercel.app").replace(/\/$/, "");
 }
 
 export function abs(path: string): string {

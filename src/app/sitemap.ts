@@ -4,6 +4,8 @@ import { products } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 
 const locales = ["en", "ur"] as const;
+/** Last content update for static pages — stable across rebuilds (no churn). */
+const STATIC_LAST_MODIFIED = new Date("2026-12-31T00:00:00.000Z");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
@@ -29,13 +31,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const lang of locales) {
       entries.push({
         url: `${siteUrl}/${lang}${path}`,
-        lastModified: new Date(),
+        lastModified: STATIC_LAST_MODIFIED,
         changeFrequency: "weekly",
         priority: path === "" ? 1 : 0.7,
         alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${siteUrl}/${l}${path}`])
-          ),
+          languages: {
+            ...Object.fromEntries(
+              locales.map((l) => [l, `${siteUrl}/${l}${path}`])
+            ),
+            "x-default": `${siteUrl}/en${path}`,
+          },
         },
       });
     }
@@ -64,9 +69,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly",
         priority: 0.8,
         alternates: {
-          languages: Object.fromEntries(
-            locales.map((l) => [l, `${siteUrl}/${l}/shop/${row.slug}`])
-          ),
+          languages: {
+            ...Object.fromEntries(
+              locales.map((l) => [l, `${siteUrl}/${l}/shop/${row.slug}`])
+            ),
+            "x-default": `${siteUrl}/en/shop/${row.slug}`,
+          },
         },
       });
     }

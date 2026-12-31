@@ -9,9 +9,14 @@ import { buildMetadata } from "@/lib/seo";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return buildMetadata({
-    title: "Blend Lab — IRZA Spices",
+    title:
+      locale === "ur"
+        ? "اپنا مصالحہ بنائیں — IRZA مصالحے"
+        : "Blend Lab — IRZA Spices",
     description:
-      "Pick three IRZA spices and we grind them together to order — a masala made to your ratio.",
+      locale === "ur"
+        ? "تین IRZA مصالحے منتخب کریں اور ہم اپنے بتائے ہوئے تناسب میں تازہ پیس کر دیں۔"
+        : "Pick three IRZA spices and we grind them together to order — a masala made to your ratio.",
     path: `/${locale}/masala`,
     locale,
   });

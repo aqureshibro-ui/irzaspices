@@ -79,14 +79,16 @@ export default async function WholesalePage() {
             )}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-brand-fg transition-transform hover:scale-[1.03]"
-            >
-              {t("Request price list", "قیمت کی فہرست طلب کریں")}
-            </a>
+            {wa ? (
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-brand-fg transition-transform hover:scale-[1.03]"
+              >
+                {t("Request price list", "قیمت کی فہرست طلب کریں")}
+              </a>
+            ) : null}
             <Link
               href={`/${locale}/contact`}
               className="rounded-full border border-border px-6 py-3.5 text-sm font-semibold transition-colors hover:border-brand hover:text-brand"

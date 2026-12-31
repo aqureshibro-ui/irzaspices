@@ -18,9 +18,10 @@ export function formatPrice(amount: number): string {
   return PKR.format(amount).replace(/^(PKR|Rs)\s*/, "Rs. ");
 }
 
-/** WhatsApp link for an order payload. */
-export function whatsappLink(number: string, text: string): string {
-  const digits = number.replace(/\D/g, "");
+/** WhatsApp link for an order payload. Returns "" when no number is configured. */
+export function whatsappLink(number: string | undefined | null, text: string): string {
+  const digits = (number ?? "").replace(/\D/g, "");
+  if (digits.length < 10) return "";
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 

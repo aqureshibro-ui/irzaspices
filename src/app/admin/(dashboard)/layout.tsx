@@ -262,14 +262,16 @@ function AdminShell({
                     <Link href="/admin/orders?tab=unfulfilled" className="block rounded-md px-2 py-1.5 text-fg-muted hover:bg-surface-2 hover:text-fg">
                       Orders waiting to be packed
                     </Link>
-                    <a
-                      href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block rounded-md px-2 py-1.5 text-fg-muted hover:bg-surface-2 hover:text-fg"
-                    >
-                      WhatsApp support ↗
-                    </a>
+                    {WHATSAPP_NUMBER ? (
+                      <a
+                        href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block rounded-md px-2 py-1.5 text-fg-muted hover:bg-surface-2 hover:text-fg"
+                      >
+                        WhatsApp support ↗
+                      </a>
+                    ) : null}
                   </div>
                 </div>
               </details>

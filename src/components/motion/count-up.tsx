@@ -24,12 +24,16 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(0);
+  // Initialise with the final value so server-rendered HTML (and no-JS /
+  // crawler renders) contains the real figure instead of "0". The effect
+  // below resets to 0 and animates once the element is in view.
+  const [display, setDisplay] = useState(value);
 
   useEffect(() => {
     if (!inView || reduced) return;
 
     let raf = 0;
+    setDisplay(0);
     const start = performance.now();
 
     const tick = (now: number) => {

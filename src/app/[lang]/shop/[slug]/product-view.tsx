@@ -16,6 +16,7 @@ import { RevealGrid } from "@/components/motion/reveal";
 
 import { whatsappLink } from "@/lib/utils";
 import { WHATSAPP_NUMBER } from "@/lib/site";
+import { siteUrl } from "@/lib/seo";
 import { productFacts } from "@/lib/content/product-details";
 
 type Params = { lang: string; slug: string };
@@ -50,10 +51,17 @@ export default async function ProductView({
     .map((h) => localized(h))
     .filter(Boolean) as string[];
   const categoryName = localized(product.category?.name);
+  const base = siteUrl();
+  // The purchase panel selects variants[0] by default, so structured data
+  // must quote that visible price rather than the 250 g base product price.
+  const defaultVariant = product.variants[0];
+  const offerPrice = defaultVariant?.price ?? product.price;
+  const offerStock = defaultVariant?.stock ?? product.stock;
+  const offerLabel = defaultVariant?.label;
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-16 sm:px-6 sm:pt-12 sm:pb-24">
-      <ProductViewTracker slug={product.slug} name={name} price={product.price} />
+      <ProductViewTracker slug={product.slug} name={name} price={offerPrice} />
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
@@ -191,20 +199,22 @@ export default async function ProductView({
             "@type": "Product",
             name,
             description: description ?? tagline ?? undefined,
-            image: product.images.map(
-              (i) => `${process.env.SITE_URL ?? "https://irza.pk"}${i}`
-            ),
+            image: product.images.map((i) => `${base}${i}`),
             sku: product.slug,
             ...(product.barcode ? { gtin: product.barcode } : {}),
             brand: { "@type": "Brand", name: "IRZA" },
             ...(categoryName ? { category: categoryName } : {}),
             offers: {
               "@type": "Offer",
-              url: `${process.env.SITE_URL ?? "https://irza.pk"}/${locale}/shop/${product.slug}`,
+              url: `${base}/${locale}/shop/${product.slug}`,
               priceCurrency: "PKR",
-              price: product.price,
+              price: offerPrice,
+              ...(defaultVariant?.label?.en
+                ? { name: `${name} — ${defaultVariant.label.en}` }
+                : {}),
+              seller: { "@type": "Organization", name: "IRZA" },
               availability:
-                product.stock > 0
+                offerStock > 0
                   ? "https://schema.org/InStock"
                   : "https://schema.org/OutOfStock",
               itemCondition: "https://schema.org/NewCondition",
@@ -259,13 +269,13 @@ export default async function ProductView({
                 "@type": "ListItem",
                 position: 1,
                 name: dict.nav.home,
-                item: `${process.env.SITE_URL ?? "https://irza.pk"}/${locale}`,
+                item: `${base}/${locale}`,
               },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: dict.nav.shop,
-                item: `${process.env.SITE_URL ?? "https://irza.pk"}/${locale}/shop`,
+                item: `${base}/${locale}/shop`,
               },
               ...(categoryName
                 ? [

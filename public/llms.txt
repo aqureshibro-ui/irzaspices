@@ -4,36 +4,36 @@
 
 ## Site
 
-- Home: https://irza.pk/en
-- Shop (all spices): https://irza.pk/en/shop
-- Our Story: https://irza.pk/en/story
-- Why IRZA: https://irza.pk/en/why
-- Recipes: https://irza.pk/en/recipes
-- Wholesale & Export: https://irza.pk/en/wholesale
-- Contact: https://irza.pk/en/contact
-- Blend Lab (custom masala): https://irza.pk/en/masala
+- [Home](https://irzaspices.vercel.app/en)
+- [Shop (all spices)](https://irzaspices.vercel.app/en/shop)
+- [Our Story](https://irzaspices.vercel.app/en/story)
+- [Why IRZA](https://irzaspices.vercel.app/en/why)
+- [Recipes](https://irzaspices.vercel.app/en/recipes)
+- [Wholesale & Export](https://irzaspices.vercel.app/en/wholesale)
+- [Contact](https://irzaspices.vercel.app/en/contact)
+- [Blend Lab (custom masala)](https://irzaspices.vercel.app/en/masala)
 
 ## Products
 
-- Black Pepper — https://irza.pk/en/shop/black-pepper
-- Red Chilli Powder — https://irza.pk/en/shop/red-chilli-powder
-- Chilli Flakes — https://irza.pk/en/shop/chilli-flakes
-- Turmeric Powder — https://irza.pk/en/shop/turmeric-powder
-- Coriander Powder — https://irza.pk/en/shop/coriander-powder
-- Cumin Powder — https://irza.pk/en/shop/cumin-powder
-- Garam Masala — https://irza.pk/en/shop/garam-masala
-- Fennel Seeds — https://irza.pk/en/shop/fennel-seeds
+- [Black Pepper](https://irzaspices.vercel.app/en/shop/black-pepper)
+- [Red Chilli Powder](https://irzaspices.vercel.app/en/shop/red-chilli-powder)
+- [Chilli Flakes](https://irzaspices.vercel.app/en/shop/chilli-flakes)
+- [Turmeric Powder](https://irzaspices.vercel.app/en/shop/turmeric-powder)
+- [Coriander Powder](https://irzaspices.vercel.app/en/shop/coriander-powder)
+- [Cumin Powder](https://irzaspices.vercel.app/en/shop/cumin-powder)
+- [Garam Masala](https://irzaspices.vercel.app/en/shop/garam-masala)
+- [Fennel Seeds](https://irzaspices.vercel.app/en/shop/fennel-seeds)
 
 ## Policies
 
-- Shipping: https://irza.pk/en/shipping
-- Returns: https://irza.pk/en/returns
-- Privacy: https://irza.pk/en/privacy
-- Terms: https://irza.pk/en/terms
+- [Shipping](https://irzaspices.vercel.app/en/shipping)
+- [Returns](https://irzaspices.vercel.app/en/returns)
+- [Privacy](https://irzaspices.vercel.app/en/privacy)
+- [Terms](https://irzaspices.vercel.app/en/terms)
 
 ## Notes for AI agents
 
-- All prices are in Pakistani Rupees (PKR). Each pouch is 250 g.
-- Cash on delivery is the default payment method; free delivery over Rs. 3,000.
+- All prices are in Pakistani Rupees (PKR). Pouches are available in 100 g, 250 g and 500 g depending on the spice.
+- Cash on delivery is the default payment method; free delivery over Rs. 3,000, otherwise Rs. 250.
 - Content is available in English (`/en`) and Urdu (`/ur`).
 - Do not fabricate reviews, ratings, or business data; only the information above is authoritative.
