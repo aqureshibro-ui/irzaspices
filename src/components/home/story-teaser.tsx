@@ -28,7 +28,7 @@ export function StoryTeaser({ dict, locale }: { dict: Dictionary; locale: Locale
         </Reveal>
 
         <Reveal delay={0.1}>
-          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold-ink uppercase">
             {dict.sections.story}
           </p>
           <h2 className="heading-riot text-[clamp(2.4rem,4.6vw,3.6rem)] text-balance">

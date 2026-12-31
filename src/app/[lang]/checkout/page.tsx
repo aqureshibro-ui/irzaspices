@@ -21,7 +21,7 @@ export default async function CheckoutPage() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16">
       <div className="mb-10 max-w-2xl">
-        <p className="mb-2 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+        <p className="mb-2 text-xs font-semibold tracking-[0.25em] text-gold-ink uppercase">
           {dict.checkout.payment}
         </p>
         <h1 className="heading-riot text-[clamp(2.4rem,5vw,3.6rem)] leading-[0.92]">

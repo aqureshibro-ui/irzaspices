@@ -58,7 +58,7 @@ export default async function WhyPage() {
     <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16">
       <div className="max-w-3xl">
         <div>
-          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold-ink uppercase">
             {dict.nav.why}
           </p>
           <h1 className="heading-riot heading-page">

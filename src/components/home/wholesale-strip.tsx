@@ -23,7 +23,7 @@ export function WholesaleStrip({
             className="absolute -end-4 bottom-0 h-40 w-40 rounded-full border-[24px] border-brand-fg/10"
           />
           <div className="relative max-w-2xl">
-            <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+            <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold-ink uppercase">
               {dict.sections.wholesale}
             </p>
             <h2 className="heading-riot text-[clamp(2rem,3.8vw,2.9rem)] text-balance">

@@ -148,7 +148,7 @@ export function ProductPurchase({
   return (
     <div className="pb-24 lg:pb-0">
       {/* Heading */}
-      <p className="font-riot-mono text-[10.5px] font-medium tracking-[0.18em] text-gold uppercase">
+      <p className="font-riot-mono text-[10.5px] font-medium tracking-[0.18em] text-gold-ink uppercase">
         {product.tagline ?? "100% Natural · No Additives"}
       </p>
       <h1 className="heading-riot mt-2 text-[clamp(2.25rem,3.6vw,3.1rem)]">
@@ -164,7 +164,7 @@ export function ProductPurchase({
             {formatPrice(product.compareAtPrice!)}
           </span>
         )}
-        <span className="rounded-full bg-gold-soft px-2.5 py-1 font-riot-mono text-[10px] font-medium tracking-[0.12em] text-gold-strong uppercase">
+        <span className="rounded-full bg-gold-soft px-2.5 py-1 font-riot-mono text-[10px] font-medium tracking-[0.12em] text-gold-ink uppercase">
           {active?.key ?? product.netWeight}
         </span>
       </div>

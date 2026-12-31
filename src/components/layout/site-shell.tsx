@@ -6,7 +6,7 @@ import { MotionProvider } from "@/components/providers/motion-provider";
 import { PageTransition } from "@/components/providers/page-transition";
 import { Header } from "./header";
 import { Footer } from "./footer";
-import { CartDrawer } from "@/components/cart/cart-drawer";
+import { CartDrawerLazy } from "@/components/cart/cart-drawer-lazy";
 
 import { VisitorTracker } from "@/components/analytics/visitor-tracker";
 import { EmailCapturePrompt, GoogleEmailCapture } from "@/components/analytics/email-capture";
@@ -41,7 +41,7 @@ export function SiteShell({
           </main>
         </PageTransition>
         <Footer dict={dict} locale={locale} />
-        <CartDrawer dict={dict} />
+        <CartDrawerLazy dict={dict} />
         <VisitorTracker />
         <GoogleEmailCapture />
         <EmailCapturePrompt locale={locale} />

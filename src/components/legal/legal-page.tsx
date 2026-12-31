@@ -28,7 +28,7 @@ export function LegalPage({
     <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 sm:py-16">
       <div className="max-w-3xl">
         <Reveal>
-          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold-ink uppercase">
             {eyebrow}
           </p>
           <h1 className="heading-riot text-[clamp(2.6rem,5vw,3.8rem)] leading-[0.92]">

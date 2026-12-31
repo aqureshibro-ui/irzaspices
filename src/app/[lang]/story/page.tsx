@@ -40,7 +40,7 @@ export default async function StoryPage() {
       {/* Hero */}
       <div className="max-w-3xl">
         <Reveal>
-          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold uppercase">
+          <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-gold-ink uppercase">
             {dict.nav.story}
           </p>
           <h1 className="heading-riot heading-page">

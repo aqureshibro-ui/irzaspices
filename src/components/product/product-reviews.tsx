@@ -111,7 +111,7 @@ export function ProductReviews({
       <div className="grid gap-10 lg:grid-cols-[minmax(0,0.32fr)_minmax(0,0.68fr)] lg:gap-14">
         {/* Summary rail */}
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <p className="font-riot-mono text-[11px] tracking-[0.18em] text-gold uppercase">
+          <p className="font-riot-mono text-[11px] tracking-[0.18em] text-gold-ink uppercase">
             {pick(COPY.eyebrow, locale)}
           </p>
           <h2
