@@ -74,14 +74,28 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   const siteUrl = process.env.SITE_URL ?? "https://irzaspices.vercel.app";
+  const locale = await getLocale();
   return {
     metadataBase: new URL(siteUrl),
     title: `${dict.brand.name} — ${dict.brand.tagline}`,
     description: dict.brand.claim,
+    // Google Search Console verification
+    verification: { google: "YOUR_GOOGLE_SITE_VERIFICATION_CODE" },
+    // AOE (Artificial Optimization Engine) schema.org Organization markup will be rendered in components
+    // Bing-specific SEO meta tags
+    keywords: [
+      "organic spices", "pakistani spices", "garam masala", "turmeric powder",
+      "black pepper", "cumin powder", "fennel seeds", "chilli flakes",
+    ],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: "index, follow",
+    },
     openGraph: {
       siteName: dict.brand.name,
       type: "website",
-      locale: (await getLocale()) === "ur" ? "ur_PK" : "en_PK",
+      locale: locale === "ur" ? "ur_PK" : "en_PK",
       images: [{ url: "/photos/spices-flatlay.jpg", width: 1200, height: 630, alt: dict.brand.name }],
     },
     twitter: {
