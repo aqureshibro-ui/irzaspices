@@ -892,12 +892,14 @@ html[dir="rtl"] .arrow-link:focus-visible svg {
 }
 
 @keyframes hero-fade-in {
+  /* Opacity is intentionally NOT animated: starting hero copy at opacity:0
+     (with a staggered delay + fill-mode both) delays its first visible paint
+     and was the measured LCP blocker. A slide-only entrance keeps the
+     stagger while all copy is paintable on the first frame. */
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }
@@ -908,7 +910,15 @@ html[dir="rtl"] .arrow-link:focus-visible svg {
 }
 
 .hero-in {
-  animation: hero-fade-in 0.95s var(--ease-out-expo) var(--d, 0s) both;
+  animation: hero-fade-in 0.7s var(--ease-out-expo) var(--d, 0s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-line {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* ---------------- Marquee ---------------- */
