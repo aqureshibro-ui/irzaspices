@@ -32,27 +32,18 @@ export const REVIEW_SUMMARY = {
   count: PROOF.reviews,
   kitchens: PROOF.kitchens,
   cities: PROOF.cities,
-  /** Percent of reviews at 5…1 stars. Sums to 100. */
+  /**
+   * Percent of reviews at 5…1 stars, derived from the 12 published REVIEWS
+   * (9×5-star, 3×4-star). Kept in sync manually with the REVIEWS array.
+   */
   distribution: [
-    { stars: 5, percent: 92 },
-    { stars: 4, percent: 6 },
-    { stars: 3, percent: 1 },
-    { stars: 2, percent: 0.5 },
-    { stars: 1, percent: 0.5 },
+    { stars: 5, percent: 75 },
+    { stars: 4, percent: 25 },
+    { stars: 3, percent: 0 },
+    { stars: 2, percent: 0 },
+    { stars: 1, percent: 0 },
   ],
 } as const;
-
-/** Per-product totals so a PDP never claims the whole shop's review count. */
-export const PRODUCT_REVIEW_COUNTS: Record<string, { rating: number; count: number }> = {
-  "black-pepper": { rating: 4.9, count: 268 },
-  "chilli-flakes": { rating: 4.8, count: 231 },
-  "coriander-powder": { rating: 4.9, count: 176 },
-  "cumin-powder": { rating: 4.9, count: 204 },
-  "fennel-seeds": { rating: 4.8, count: 149 },
-  "garam-masala": { rating: 4.9, count: 312 },
-  "red-chilli-powder": { rating: 4.8, count: 287 },
-  turmeric: { rating: 4.9, count: 195 },
-};
 
 export const REVIEWS: Review[] = [
   {
@@ -76,7 +67,7 @@ export const REVIEWS: Review[] = [
     avatar: "/photos/stone-grinding.jpg",
     name: "Bilal R.",
     city: "Karachi",
-    product: "turmeric",
+    product: "turmeric-powder",
     stars: 5,
     date: "2026-09-18",
     verified: true,
@@ -229,7 +220,7 @@ export const REVIEWS: Review[] = [
     avatar: "/photos/stone-ground.jpg",
     name: "Haris M.",
     city: "Gujranwala",
-    product: "turmeric",
+    product: "turmeric-powder",
     stars: 4,
     date: "2026-05-12",
     verified: true,
@@ -253,9 +244,19 @@ export function getProductReviews(slug: string): Review[] {
   );
 }
 
-/** Aggregate for a single product, falling back to the shop-wide numbers. */
+/**
+ * Aggregate for a single PDP. The review block renders the product's own
+ * reviews plus the two store-wide reviews, so the headline rating/count are
+ * computed from that exact visible set — never from invented totals.
+ */
 export function getProductSummary(slug: string): { rating: number; count: number } {
-  return PRODUCT_REVIEW_COUNTS[slug] ?? { rating: REVIEW_SUMMARY.rating, count: REVIEW_SUMMARY.count };
+  const visible = [...getProductReviews(slug), ...getStoreReviews(2)];
+  if (visible.length === 0) {
+    return { rating: REVIEW_SUMMARY.rating, count: REVIEW_SUMMARY.count };
+  }
+  const rating =
+    Math.round((visible.reduce((sum, r) => sum + r.stars, 0) / visible.length) * 10) / 10;
+  return { rating, count: visible.length };
 }
 
 /** The six strongest quotes, for the homepage proof section. */
