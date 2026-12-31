@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, Star } from "lucide-react";
 import type { Locale } from "@/lib/i18n/dictionaries";
-import { reviewCount } from "@/lib/content/proof";
+import { PROOF, reviewCount } from "@/lib/content/proof";
 import type { HeroItem } from "./hero-riot";
 import "./hero-riot.css";
 
@@ -21,7 +21,7 @@ const COPY = {
     body: "Eight spices, hand-picked at harvest and ground cold in twelve-kilo lots the week you order them. A 250 g resealable pouch, lot-dated so you know exactly when it was milled.",
     primary: "Shop the shelf",
     secondary: "Our story",
-    rating: "4.9",
+    rating: PROOF.rating.toFixed(1),
     ratingNote: `${reviewCount()} verified reviews`,
     promises: [
       "250 g resealable pouch",
@@ -48,7 +48,7 @@ const COPY = {
     body: "آٹھ مصالحے، فصل پر ہاتھ سے چنے اور جس ہفتے آپ آرڈر کریں اُسی ہفتے بارہ کلو کے بیچوں میں ٹھنڈے پیسے گئے۔ 250 گرام کا دوبارہ بند ہونے والا پیکٹ، بیچ کی تاریخ کے ساتھ۔",
     primary: "الماری دیکھیں",
     secondary: "ہماری کہانی",
-    rating: "4.9",
+    rating: PROOF.rating.toFixed(1),
     ratingNote: `${reviewCount()} تصدیق شدہ جائزے`,
     promises: [
       "250 گرام دوبارہ بند پیکٹ",
@@ -202,7 +202,8 @@ export function HeroRiotClient({ locale, items }: { locale: Locale; items: HeroI
                         width={600}
                         height={600}
                         sizes="(max-width: 1024px) 46vw, 320px"
-                        loading="eager"
+                        priority={isFocus}
+                        loading={isFocus ? "eager" : "lazy"}
                         fetchPriority={isFocus ? "high" : "auto"}
                         unoptimized
                         className={`h-auto w-full object-contain transition-transform duration-700 ease-out-expo ${

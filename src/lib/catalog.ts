@@ -55,21 +55,22 @@ export async function getProduct(slug: string): Promise<ProductWithVariants | nu
     .limit(1);
   if (!product) return null;
 
-  const variants = await db
-    .select()
-    .from(productVariants)
-    .where(eq(productVariants.productId, product.id))
-    .orderBy(asc(productVariants.sortOrder));
-
-  let category: Category | null = null;
-  if (product.categoryId) {
-    const [cat] = await db
+  // Variants and category are independent — fetch them in parallel.
+  const [variants, category] = await Promise.all([
+    db
       .select()
-      .from(categories)
-      .where(eq(categories.id, product.categoryId))
-      .limit(1);
-    category = cat ?? null;
-  }
+      .from(productVariants)
+      .where(eq(productVariants.productId, product.id))
+      .orderBy(asc(productVariants.sortOrder)),
+    product.categoryId
+      ? db
+          .select()
+          .from(categories)
+          .where(eq(categories.id, product.categoryId))
+          .limit(1)
+          .then((rows) => rows[0] ?? null)
+      : Promise.resolve(null),
+  ]);
 
   return { ...product, variants, category };
 }

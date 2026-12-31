@@ -5,7 +5,15 @@ import { Testimonials } from "@/components/home/testimonials";
 import { ProblemStatement } from "@/components/home/problem-statement";
 import { FeatureBands } from "@/components/home/feature-bands";
 import { ChapterStory } from "@/components/home/chapter-story";
-import { SpiceJourney } from "@/components/spice-journey";
+import dynamic from "next/dynamic";
+
+// Below-fold, framer-motion-heavy journey. SSR stays enabled so its headings
+// and stage copy remain in the crawlable HTML; only the client island and its
+// motion chunk are split out of the initial bundle.
+const SpiceJourney = dynamic(
+  () => import("@/components/spice-journey").then((mod) => mod.SpiceJourney),
+  { loading: () => <div className="min-h-[60vh]" aria-hidden="true" /> }
+);
 import { BestSellers } from "@/components/home/best-sellers";
 import { Bundles } from "@/components/home/bundles";
 import { OrderDemoSection } from "@/components/home/order-demo-section";
@@ -104,7 +112,7 @@ export default async function HomePage() {
       <FeatureBands locale={locale} />
       <ChapterStory locale={locale} />
       
-      <SpiceJourney brandName={dict.brand.name} url="irzaspices.vercel.app" logoSrc="/products/irza-collection.png" />
+      <SpiceJourney brandName={dict.brand.name} url="https://irzaspices.vercel.app" logoSrc="/products/irza-collection.png" />
       {/* Product shelf sits between the process story and the box offers. */}
       <BestSellers dict={dict} locale={locale} />
       <Bundles locale={locale} />

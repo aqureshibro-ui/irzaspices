@@ -57,7 +57,7 @@ const SPRING = { stiffness: 100, damping: 30 };
 
 export function SpiceJourney({
   brandName = "IRZA",
-  url = "irzaspices.vercel.app",
+  url = "https://irzaspices.vercel.app",
   logoSrc,
   stages = DEFAULT_STAGES,
 }: SpiceJourneyProps) {

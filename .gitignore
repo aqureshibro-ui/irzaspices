@@ -47,6 +47,7 @@ next-env.d.ts
 # dev tooling, audit artifacts, and scratch files
 /.agents/
 /.audit/
+/irzaspices-audit/
 /.screenshots/
 /claude-seo/
 /perf/

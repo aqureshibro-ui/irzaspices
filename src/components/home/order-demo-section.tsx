@@ -1,4 +1,4 @@
-import { OrderDemo } from "@/components/stageshow/order-demo";
+import { OrderDemoLazy } from "./order-demo-lazy";
 import type { Locale } from "@/lib/i18n/dictionaries";
 
 const COPY = {
@@ -42,7 +42,7 @@ export function OrderDemoSection({ locale }: { locale: Locale }) {
           className="mt-10 pb-2 [mask-image:linear-gradient(to_bottom,#000_0,#000_calc(100%_-_24px),transparent_100%)]"
           dir="ltr"
         >
-          <OrderDemo />
+          <OrderDemoLazy />
         </div>
         <p className="mt-5 font-riot-mono text-[12px] uppercase tracking-[0.1em] text-fg-muted">
           {copy.hint}

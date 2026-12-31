@@ -16,9 +16,45 @@ const securityHeaders = [
   },
 ];
 
+// Long-lived caching for immutable / rarely-changing public assets.
+// /uploads files are content-hashed, so they can be cached forever;
+// stable /products and /photos names get a month with stale-while-revalidate.
+const staticCacheHeaders = [
+  {
+    source: "/uploads/:path*",
+    headers: [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=31536000, immutable",
+      },
+    ],
+  },
+  {
+    source: "/products/:path*",
+    headers: [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=2592000, stale-while-revalidate=86400",
+      },
+    ],
+  },
+  {
+    source: "/photos/:path*",
+    headers: [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=2592000, stale-while-revalidate=86400",
+      },
+    ],
+  },
+];
+
 const nextConfig: NextConfig = {
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      ...staticCacheHeaders,
+    ];
   },
   cacheComponents: true,
   partialPrefetching: true,

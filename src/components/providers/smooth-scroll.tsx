@@ -1,34 +1,73 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 
 /**
- * Lenis smooth scrolling. Disabled automatically for users who prefer
- * reduced m. Exposes `window.lenis` so GSAP/ScrollTrigger can sync.
+ * Lenis smooth scrolling.
+ *
+ * - Disabled for users who prefer reduced motion.
+ * - Disabled on coarse / touch pointers: native touch scrolling is already
+ *   smooth and avoids Lenis intercepting the gesture stream.
+ * - The Lenis module is loaded dynamically and initialised during browser
+ *   idle time so its code (~12KB gzip) and rAF loop do not compete with
+ *   first paint / hydration.
+ *
+ * Exposes `window.lenis` for any scroll-sync code.
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    const lenis = new Lenis({
-      lerp: 0.1,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.6,
-    });
-
-    (window as unknown as { lenis?: Lenis }).lenis = lenis;
-
+    let lenis: Lenis | null = null;
     let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
+    let cancelled = false;
+
+    const start = () => {
+      if (cancelled || lenis) return;
+
+      // Runtime-only dynamic import; the type import above is erased.
+      void import("lenis")
+        .then((mod) => {
+          if (cancelled) return;
+          const LenisCtor = mod.default;
+          lenis = new LenisCtor({
+            lerp: 0.1,
+            wheelMultiplier: 1,
+            touchMultiplier: 1.6,
+          });
+
+          (window as unknown as { lenis?: Lenis }).lenis = lenis;
+
+          const loop = (time: number) => {
+            lenis?.raf(time);
+            raf = requestAnimationFrame(loop);
+          };
+          raf = requestAnimationFrame(loop);
+        })
+        .catch(() => {
+          // Smooth scrolling is progressive enhancement; native scroll works.
+        });
     };
-    raf = requestAnimationFrame(loop);
+
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(start, { timeout: 1500 });
+    } else {
+      timeoutId = setTimeout(start, 250);
+    }
 
     return () => {
+      cancelled = true;
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) clearTimeout(timeoutId);
       cancelAnimationFrame(raf);
-      lenis.destroy();
+      lenis?.destroy();
       delete (window as unknown as { lenis?: Lenis }).lenis;
     };
   }, []);
