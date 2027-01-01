@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
-import { eq, sql } from "drizzle-orm";
+import { eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import {
   customerEvents,
@@ -13,10 +13,17 @@ import {
   productVariants,
   storeSettings,
   type Offer,
+  type ProductVariant,
 } from "@/lib/db/schema";
 import { formatPrice, whatsappLink } from "@/lib/utils";
 import { WHATSAPP_NUMBER } from "@/lib/site";
 import { bestAutomaticOffer, computeOffer, isOfferLive } from "@/lib/offers";
+import {
+  groupStockDeductions,
+  nextOrderCodeFromMax,
+  ORDER_CODE_PREFIX,
+  verifyOrderLines,
+} from "@/lib/orders/order-queries";
 
 const lineSchema = z.object({
   slug: z.string().min(1),
@@ -47,16 +54,6 @@ const bodySchema = z.object({
 const FREE_THRESHOLD = Number(process.env.FREE_SHIPPING_THRESHOLD ?? 3000);
 const SHIPPING_FEE = Number(process.env.SHIPPING_FEE ?? 250);
 
-async function nextOrderCode(): Promise<string> {
-  const rows = await db.select({ code: orders.code }).from(orders);
-  let max = 1000;
-  for (const row of rows) {
-    const value = Number(row.code.replace(/\D/g, ""));
-    if (Number.isFinite(value) && value > max) max = value;
-  }
-  return `IRZA-${max + 1}`;
-}
-
 /** Create a COD order. Server-side price verification against the DB. */
 export async function POST(request: NextRequest) {
   let json: unknown;
@@ -81,87 +78,32 @@ export async function POST(request: NextRequest) {
   const body = parsed.data;
 
   // Verify each line against the catalog (never trust client prices).
-  let subtotal = 0;
-  const verified: Array<{
-    productId: number | null;
-    variantId: number | null;
-    slug: string;
-    name: { en: string; ur?: string };
-    image: string;
-    variantKey: string | null;
-    variantLabel: { en: string } | null;
-    unitPrice: number;
-    quantity: number;
-    lineTotal: number;
-  }> = [];
+  // Batch-load the catalog up front: one query for every distinct slug and,
+  // when any line names a variant, one query for all variants of those
+  // products. The per-line rules and error precedence live in
+  // verifyOrderLines and are unchanged from the old serial loop.
+  const slugs = [...new Set(body.items.map((line) => line.slug))];
+  const catalogProducts = await db
+    .select()
+    .from(products)
+    .where(inArray(products.slug, slugs));
 
-  for (const line of body.items) {
-    const [product] = await db
+  const productIds = catalogProducts.map((product) => product.id);
+  const hasVariantKeys = body.items.some((line) => Boolean(line.variantKey));
+  let catalogVariants: ProductVariant[] = [];
+  if (hasVariantKeys && productIds.length > 0) {
+    catalogVariants = await db
       .select()
-      .from(products)
-      .where(eq(products.slug, line.slug))
-      .limit(1);
-
-    if (!product || product.status !== "active") {
-      return NextResponse.json(
-        { error: `Product not available: ${line.slug}` },
-        { status: 409 }
-      );
-    }
-    if (product.stock < line.quantity) {
-      return NextResponse.json(
-        { error: `Insufficient stock for ${line.slug}` },
-        { status: 409 }
-      );
-    }
-
-    let unitPrice = product.price;
-    let variantLabel: { en: string } | null = null;
-    let variantId: number | null = null;
-
-    if (line.variantKey) {
-      const [variant] = await db
-        .select()
-        .from(productVariants)
-        .where(
-          sql`${productVariants.productId} = ${product.id} AND ${productVariants.key} = ${line.variantKey}`
-        )
-        .limit(1);
-      if (variant) {
-        unitPrice = variant.price ?? product.price;
-        variantLabel = { en: variant.label.en };
-        variantId = variant.id;
-        if (variant.stock < line.quantity) {
-          return NextResponse.json(
-            {
-              error: `Only ${variant.stock} × ${line.variantKey} of ${line.slug} left`,
-            },
-            { status: 409 }
-          );
-        }
-      }
-    }
-
-    const lineTotal = unitPrice * line.quantity;
-    subtotal += lineTotal;
-
-    const variantShot = line.variantKey
-      ? (product.variantImages?.[line.variantKey]?.[0] ?? null)
-      : null;
-
-    verified.push({
-      productId: product.id,
-      variantId,
-      slug: product.slug,
-      name: product.name,
-      image: variantShot ?? product.images[0] ?? line.image,
-      variantKey: line.variantKey,
-      variantLabel,
-      unitPrice,
-      quantity: line.quantity,
-      lineTotal,
-    });
+      .from(productVariants)
+      .where(inArray(productVariants.productId, productIds));
   }
+
+  const verification = verifyOrderLines(body.items, catalogProducts, catalogVariants);
+  if (!verification.ok) {
+    return NextResponse.json({ error: verification.error }, { status: verification.status });
+  }
+  const verified = verification.lines;
+  const subtotal = verification.subtotal;
 
   // Shipping rules are admin-editable; env values remain the fallback.
   const [settings] = await db.select().from(storeSettings).where(eq(storeSettings.id, 1)).limit(1);
@@ -218,7 +160,16 @@ export async function POST(request: NextRequest) {
 
   const total = Math.max(0, subtotal + shippingFee - discountTotal);
 
-  const code = await nextOrderCode();
+  // Derive the next code with a single aggregate instead of loading every
+  // order row. Codes are always `IRZA-<digits>` (ORDER_CODE_PREFIX), so the
+  // numeric suffix starts one character past the prefix. The floor/format
+  // rules stay in the pure order-code helpers.
+  const [codeAggregate] = await db
+    .select({
+      maxSuffix: sql<number | null>`MAX(CAST(SUBSTR(${orders.code}, ${ORDER_CODE_PREFIX.length + 1}) AS INTEGER))`,
+    })
+    .from(orders);
+  const code = nextOrderCodeFromMax(codeAggregate?.maxSuffix ?? null);
   const now = new Date();
 
   // Keep a first-class customer record for lifetime value and behavior analysis.
@@ -322,19 +273,21 @@ export async function POST(request: NextRequest) {
     }))
   );
 
-  // Decrement stock (product total + the specific pack size)
-  for (const v of verified) {
-    if (v.productId == null) continue;
+  // Decrement stock (product total + the specific pack size). Quantities are
+  // summed per id first, so repeated products/variants cost one update each
+  // while keeping the same atomic `stock - qty` expression and oversell rules.
+  const deductions = groupStockDeductions(verified);
+  for (const deduction of deductions.products) {
     await db
       .update(products)
-      .set({ stock: sql`${products.stock} - ${v.quantity}` })
-      .where(eq(products.id, v.productId));
-    if (v.variantId != null) {
-      await db
-        .update(productVariants)
-        .set({ stock: sql`${productVariants.stock} - ${v.quantity}` })
-        .where(eq(productVariants.id, v.variantId));
-    }
+      .set({ stock: sql`${products.stock} - ${deduction.quantity}` })
+      .where(eq(products.id, deduction.id));
+  }
+  for (const deduction of deductions.variants) {
+    await db
+      .update(productVariants)
+      .set({ stock: sql`${productVariants.stock} - ${deduction.quantity}` })
+      .where(eq(productVariants.id, deduction.id));
   }
 
   if (customerId != null) {

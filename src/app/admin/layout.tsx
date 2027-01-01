@@ -1,42 +1,9 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import { Suspense, type ReactNode } from "react";
 import { ThemeProvider, themeInitScript } from "@/components/providers/theme";
+import { bebas, dmMono, fraunces, inter } from "@/lib/fonts";
 import "../globals.css";
-
-const inter = localFont({
-  src: "../fonts/inter-latin-var.woff2",
-  weight: "100 900",
-  variable: "--font-inter",
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
-});
-
-const fraunces = localFont({
-  src: "../fonts/fraunces-latin-var.woff2",
-  weight: "100 900",
-  variable: "--font-fraunces",
-  display: "swap",
-  fallback: ["Iowan Old Style", "Georgia", "serif"],
-});
-
-const bebas = localFont({
-  src: "../fonts/bebas-neue-latin-400.woff2",
-  weight: "400",
-  variable: "--font-bebas",
-  display: "swap",
-  fallback: ["Arial Narrow", "Haettenschweiler", "sans-serif"],
-});
-
-const dmMono = localFont({
-  src: [
-    { path: "../fonts/dm-mono-latin-400.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/dm-mono-latin-500.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-dm-mono",
-  display: "swap",
-  fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
-});
+import "./admin.css";
 
 export const metadata: Metadata = {
   title: { template: "%s · IRZA Admin", default: "IRZA Admin" },

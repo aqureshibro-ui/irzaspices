@@ -270,7 +270,11 @@ export const orderItems = sqliteTable(
     lineTotal: money("line_total"),
     ...timestamps,
   },
-  (t) => [index("order_items_order_idx").on(t.orderId)],
+  (t) => [
+    index("order_items_order_idx").on(t.orderId),
+    // Order creation batches catalog lookups and stock aggregation by product.
+    index("order_items_product_idx").on(t.productId),
+  ],
 );
 
 /** Every customer touchpoint — page views, carts, checkouts, WhatsApp clicks. */

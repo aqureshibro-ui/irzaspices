@@ -64,35 +64,38 @@ export async function POST(request: NextRequest) {
       .limit(1);
 
     const scoreIncrement = SCORE[event.type] ?? 1;
-    if (existing) {
-      await db
-        .update(visitors)
-        .set({
-          lastPage: event.path ?? existing.lastPage,
-          lastSeenAt: now,
-          eventsCount: existing.eventsCount + 1,
-          interestScore: Math.min(100, existing.interestScore + scoreIncrement),
-          locale: event.locale ?? existing.locale,
-          customerId: event.customerId ?? existing.customerId,
-          device,
-        })
-        .where(eq(visitors.id, existing.id));
-    } else {
-      await db.insert(visitors).values({
-        sessionId: event.sessionId,
-        locale: event.locale ?? "en",
-        firstLandingPage: event.path ?? "/",
-        lastPage: event.path ?? "/",
-        referrer: event.referrer ?? null,
-        device,
-        eventsCount: 1,
-        interestScore: scoreIncrement,
-        firstSeenAt: now,
-        lastSeenAt: now,
-      });
-    }
 
-    await db.insert(customerEvents).values({
+    // The visitor upsert and the analytics event insert are independent (the
+    // event does not reference the visitor row id), so send them in one
+    // batch instead of two serial round-trips. libSQL runs the batch
+    // atomically; any failure still falls through to the 500 response below.
+    const visitorWrite = existing
+      ? db
+          .update(visitors)
+          .set({
+            lastPage: event.path ?? existing.lastPage,
+            lastSeenAt: now,
+            eventsCount: existing.eventsCount + 1,
+            interestScore: Math.min(100, existing.interestScore + scoreIncrement),
+            locale: event.locale ?? existing.locale,
+            customerId: event.customerId ?? existing.customerId,
+            device,
+          })
+          .where(eq(visitors.id, existing.id))
+      : db.insert(visitors).values({
+          sessionId: event.sessionId,
+          locale: event.locale ?? "en",
+          firstLandingPage: event.path ?? "/",
+          lastPage: event.path ?? "/",
+          referrer: event.referrer ?? null,
+          device,
+          eventsCount: 1,
+          interestScore: scoreIncrement,
+          firstSeenAt: now,
+          lastSeenAt: now,
+        });
+
+    const eventWrite = db.insert(customerEvents).values({
       customerId: event.customerId ?? null,
       orderId: event.orderId ?? null,
       sessionId: event.sessionId,
@@ -101,6 +104,8 @@ export async function POST(request: NextRequest) {
       metadata,
       createdAt: now,
     });
+
+    await db.batch([visitorWrite, eventWrite]);
 
     return NextResponse.json({ ok: true });
   } catch {
@@ -115,7 +120,10 @@ export async function GET() {
 export async function DELETE(request: NextRequest) {
   const sessionId = request.nextUrl.searchParams.get("sessionId");
   if (!sessionId) return NextResponse.json({ ok: false }, { status: 400 });
-  await db.delete(customerEvents).where(eq(customerEvents.sessionId, sessionId));
-  await db.delete(visitors).where(eq(visitors.sessionId, sessionId));
+  // Both deletes are independent; batch them in one round-trip.
+  await db.batch([
+    db.delete(customerEvents).where(eq(customerEvents.sessionId, sessionId)),
+    db.delete(visitors).where(eq(visitors.sessionId, sessionId)),
+  ]);
   return NextResponse.json({ ok: true });
 }
