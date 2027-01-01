@@ -12,6 +12,7 @@ import { useTheme } from "@/components/providers/theme";
 import { useScrollLock } from "@/components/providers/page-transition";
 import { Logo } from "@/components/ui/logo";
 import { CartButton } from "@/components/cart/cart-button";
+import { LanguageToggle } from "./language-toggle";
 import { CONTACT_EMAIL } from "@/lib/site";
 import {
   playTick,
@@ -252,6 +253,10 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: Locale }) {
               <ThemeIcon dark={theme === "dark"} />
             </button>
 
+            {/* Language switcher — hidden below md so the 360px bar never overflows;
+                phones/tablets switch from the same control inside the mobile menu. */}
+            <LanguageToggle className="hidden md:inline-flex" />
+
             <CartButton count={count} label={dict.nav.cart} onClick={openCart} />
           </div>
         </div>
@@ -302,6 +307,16 @@ export function Header({ dict, locale }: { dict: Dictionary; locale: Locale }) {
                     {dict.shop.search}
                   </button>
                 </form>
+
+                {/* Language switcher — localized micro-label (mono-label swaps to
+                    Nastaliq under RTL) + touch-sized segmented control */}
+                <div className="mb-6 flex items-center justify-between gap-4">
+                  <span className="mono-label text-[#fbf6ea]/60">
+                    {dict.nav.language}
+                  </span>
+                  <LanguageToggle onNavigate={() => setMenuOpen(false)} />
+                </div>
+
                 <p className="script-accent script-accent--bright mb-4 -rotate-1 text-2xl">The kitchen is open</p>
                 <ul>
                   {[{ key: "home", href: "" } as const, ...NAV].map((item, i) => {
