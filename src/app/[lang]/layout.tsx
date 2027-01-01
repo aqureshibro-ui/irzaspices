@@ -2,6 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, dir, getLocale } from "@/lib/i18n/dictionaries";
 import { SiteShell } from "@/components/layout/site-shell";
+import {
+  GoogleTagManager,
+  GoogleTagManagerNoScript,
+} from "@/components/analytics/google-tag-manager";
 import { bebas, dmMono, fraunces, inter, marker, nastaliq } from "@/lib/fonts";
 import "../globals.css";
 
@@ -85,6 +89,10 @@ export default async function RootLayout({
         className="min-h-dvh bg-bg text-fg antialiased"
         suppressHydrationWarning
       >
+        {/* GTM noscript fallback must be the first element after <body>. */}
+        <GoogleTagManagerNoScript />
+        {/* GTM head snippet — highest position the App Router layout allows. */}
+        <GoogleTagManager />
         <SiteShell dict={dict} locale={locale}>{children}</SiteShell>
       </body>
     </html>
